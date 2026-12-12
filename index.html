@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1473834408197667');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1473834408197667&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BABAJI MTK - Official Android App Download</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js for 3D Background Scene -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Fonts: Inter & Outfit for Royal 3D Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#06070F',
+                        royal: '#0E122B',
+                        gold: {
+                            300: '#FDE68A',
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        },
+                        emeraldGlow: '#10B981',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Body & 3D Perspective Setup */
+        body {
+            background-color: #06070F;
+            color: #F8FAFC;
+            overflow-x: hidden;
+            perspective: 1400px;
+        }
+
+        /* 3D Canvas Background */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Ambient Radial Glows */
+        .ambient-glow-1 {
+            position: fixed;
+            top: -15%;
+            left: 20%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, rgba(14, 18, 43, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(60px);
+        }
+
+        .ambient-glow-2 {
+            position: fixed;
+            bottom: -15%;
+            right: 15%;
+            width: 45vw;
+            height: 45vw;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, rgba(14, 18, 43, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(60px);
+        }
+
+        /* 3D Glassmorphic Main Card */
+        .glass-card-3d {
+            background: linear-gradient(145deg, rgba(20, 25, 58, 0.72) 0%, rgba(10, 13, 32, 0.85) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            box-shadow: 
+                0 30px 60px -15px rgba(0, 0, 0, 0.85),
+                0 0 40px rgba(245, 158, 11, 0.08),
+                inset 0 1px 1px rgba(255, 255, 255, 0.18),
+                inset 0 -2px 6px rgba(0, 0, 0, 0.5);
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+        }
+
+        /* 3D Extruded Floating Emblem */
+        .emblem-3d-wrapper {
+            transform: translateZ(45px);
+            transform-style: preserve-3d;
+            animation: floatEmblem 4.5s ease-in-out infinite;
+        }
+
+        .emblem-disc {
+            background: radial-gradient(circle at 30% 25%, #1E2552 0%, #090B1C 85%);
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            box-shadow: 
+                0 18px 35px rgba(0, 0, 0, 0.75),
+                0 0 28px rgba(245, 158, 11, 0.35),
+                inset 0 4px 10px rgba(255, 255, 255, 0.22),
+                inset 0 -6px 12px rgba(0, 0, 0, 0.8);
+        }
+
+        .emblem-disc::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 45%, #B45309 75%, #FBBF24 100%);
+            z-index: -1;
+        }
+
+        .emblem-text-3d {
+            background: linear-gradient(180deg, #FFFBEB 0%, #FBBF24 55%, #D97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 3px 0px #78350F) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.7));
+        }
+
+        @keyframes floatEmblem {
+            0%, 100% { transform: translateZ(45px) translateY(0px); }
+            50% { transform: translateZ(55px) translateY(-7px); }
+        }
+
+        /* 3D Title Depth */
+        .title-3d {
+            transform: translateZ(35px);
+            background: linear-gradient(180deg, #FFFFFF 15%, #FDE68A 70%, #F59E0B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 12px rgba(245, 158, 11, 0.25));
+        }
+
+        /* 3D Glossy Tactical Download Button */
+        .btn-3d-download {
+            transform: translateZ(40px);
+            background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 50%, #D97706 100%);
+            color: #090B16;
+            box-shadow: 
+                0 8px 0 #92400E,
+                0 16px 32px rgba(245, 158, 11, 0.4),
+                inset 0 2px 2px rgba(255, 255, 255, 0.65);
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-3d-download::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: skewX(-25deg);
+            animation: shimmerSweep 3.5s infinite;
+        }
+
+        @keyframes shimmerSweep {
+            0% { left: -100%; }
+            40%, 100% { left: 160%; }
+        }
+
+        .btn-3d-download:hover {
+            transform: translateZ(46px) translateY(-2px);
+            box-shadow: 
+                0 10px 0 #92400E,
+                0 22px 40px rgba(245, 158, 11, 0.55),
+                inset 0 2px 3px rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-3d-download:active {
+            transform: translateZ(34px) translateY(6px);
+            box-shadow: 
+                0 2px 0 #92400E,
+                0 6px 15px rgba(245, 158, 11, 0.35),
+                inset 0 1px 2px rgba(255, 255, 255, 0.4);
+        }
+
+        /* 3D Step Cards */
+        .step-card-3d {
+            transform: translateZ(25px);
+            background: linear-gradient(160deg, rgba(30, 37, 82, 0.55) 0%, rgba(13, 17, 42, 0.75) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 10px 25px -5px rgba(0, 0, 0, 0.5),
+                inset 0 1px 1px rgba(255, 255, 255, 0.12);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .step-card-3d:hover {
+            transform: translateZ(38px) translateY(-5px);
+            border-color: rgba(251, 191, 36, 0.45);
+            box-shadow: 
+                0 18px 30px -5px rgba(0, 0, 0, 0.65),
+                0 0 20px rgba(245, 158, 11, 0.18),
+                inset 0 1px 1px rgba(255, 255, 255, 0.22);
+        }
+
+        .step-badge-3d {
+            background: linear-gradient(135deg, #FBBF24 0%, #D97706 100%);
+            color: #06070F;
+            box-shadow: 
+                0 4px 0 #78350F,
+                0 8px 16px rgba(245, 158, 11, 0.35),
+                inset 0 1px 1px rgba(255, 255, 255, 0.7);
+        }
+
+        /* Status Pill Pulse */
+        .status-pill-3d {
+            transform: translateZ(28px);
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.15);
+        }
+
+        /* Modal Transitions */
+        .modal-backdrop {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between items-center px-4 py-8 sm:py-12 selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- Interactive Three.js 3D Background -->
+    <canvas id="bg-canvas"></canvas>
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- Main Centered Container -->
+    <main class="relative z-10 w-full max-w-3xl mx-auto flex flex-col items-center my-auto">
+        
+        <!-- Top Header: WELCOME TO -->
+        <div class="flex items-center justify-center gap-4 w-full max-w-md mb-6 sm:mb-7">
+            <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-amber-400/50 to-amber-400/80"></span>
+            <span class="text-xs sm:text-sm font-bold tracking-[0.28em] text-amber-300/90 uppercase drop-shadow">
+                WELCOME TO
+            </span>
+            <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-amber-400/50 to-amber-400/80"></span>
+        </div>
+
+        <!-- 3D Tilt Glassmorphic Card -->
+        <section id="tilt-card" class="glass-card-3d w-full rounded-[2rem] p-6 sm:p-10 md:p-12 flex flex-col items-center text-center">
+            
+            <!-- Circular 3D Emblem / Logo -->
+            <div class="emblem-3d-wrapper mb-6">
+                <div class="emblem-disc w-28 h-28 sm:w-32 sm:h-32 rounded-full flex items-center justify-center">
+                    <!-- Subtle Inner Metallic Ring -->
+                    <div class="w-[86%] h-[86%] rounded-full border border-amber-300/30 flex flex-col items-center justify-center bg-gradient-to-b from-white/5 to-transparent">
+                        <span class="emblem-text-3d font-display font-black text-3xl sm:text-4xl tracking-tighter leading-none">
+                            BMTK
+                        </span>
+                        <span class="text-[9px] font-bold tracking-[0.22em] text-amber-200/70 uppercase mt-1">
+                            OFFICIAL
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main App Title -->
+            <h1 class="title-3d font-display font-black text-4xl sm:text-5xl md:text-[3.4rem] tracking-tight leading-tight mb-3">
+                BABAJI MTK
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-slate-300/90 text-sm sm:text-base md:text-lg max-w-md leading-relaxed mb-6" style="transform: translateZ(20px);">
+                Your app is ready. Download the Android application using the button below.
+            </p>
+
+            <!-- Status Pill -->
+            <div class="status-pill-3d inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full mb-7">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 shadow-[0_0_8px_#10B981]"></span>
+                </span>
+                <span class="text-xs font-extrabold tracking-[0.14em] text-emerald-300 uppercase">
+                    ANDROID APP AVAILABLE
+                </span>
+            </div>
+
+            <!-- Prominent 3D Glossy Download APK Button -->
+            <div class="w-full max-w-xl mb-3.5" style="transform-style: preserve-3d;">
+                <a id="download-btn" href="https://babajimatka.xyz/storage/app-debug.apk" download="app-debug.apk" class="btn-3d-download w-full py-4 sm:py-5 px-6 rounded-2xl flex items-center justify-center gap-3.5 font-display font-extrabold text-lg sm:text-xl tracking-wide cursor-pointer select-none">
+                    <!-- Download Icon SVG -->
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Download APK</span>
+                </a>
+            </div>
+
+            <!-- Package Caption -->
+            <p class="text-xs sm:text-[13px] font-medium text-slate-400 tracking-wide mb-9" style="transform: translateZ(15px);">
+                Android application package &bull; Direct download
+            </p>
+
+            <!-- Divider -->
+            <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-white/15 to-transparent mb-7"></div>
+
+            <!-- How to install Section -->
+            <div class="w-full" style="transform-style: preserve-3d;">
+                <h2 class="font-display font-bold text-base sm:text-lg text-amber-100 tracking-wide mb-5" style="transform: translateZ(20px);">
+                    How to install
+                </h2>
+
+                <!-- 3 Numbered 3D Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 w-full">
+                    
+                    <!-- Step 1 -->
+                    <div class="step-card-3d rounded-2xl p-5 flex flex-col items-center justify-center text-center">
+                        <div class="step-badge-3d w-9 h-9 rounded-full flex items-center justify-center font-display font-black text-sm mb-3.5">
+                            1
+                        </div>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-200 leading-snug">
+                            Tap Download APK
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-card-3d rounded-2xl p-5 flex flex-col items-center justify-center text-center">
+                        <div class="step-badge-3d w-9 h-9 rounded-full flex items-center justify-center font-display font-black text-sm mb-3.5">
+                            2
+                        </div>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-200 leading-snug">
+                            Open the downloaded file
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-card-3d rounded-2xl p-5 flex flex-col items-center justify-center text-center">
+                        <div class="step-badge-3d w-9 h-9 rounded-full flex items-center justify-center font-display font-black text-sm mb-3.5">
+                            3
+                        </div>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-200 leading-snug">
+                            Follow install prompt
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Compact Ads Managed By Abhishek Footer Pill -->
+        <footer class="mt-6 w-full flex flex-col items-center gap-2.5 text-center">
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-amber-400/25 shadow-sm">
+                <span class="text-[11px] font-medium tracking-wider text-slate-300/90 uppercase">
+                    Ads Managed by
+                </span>
+                <a href="https://wa.me/918818098458" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-extrabold tracking-wider text-amber-300 hover:text-emerald-300 underline decoration-amber-400/50 underline-offset-2 uppercase transition" title="Chat with Abhishek on WhatsApp">
+                    <span>Abhishek</span>
+                    <svg class="w-3 h-3 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <p class="text-[11px] sm:text-xs text-slate-400/75 font-medium tracking-wide">
+                &copy; 2026 BABAJI MTK. All rights reserved.
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- Interactive Download Feedback Modal -->
+    <div id="download-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 opacity-0 transition-opacity duration-300">
+        <div id="modal-box" class="glass-card-3d w-full max-w-md rounded-3xl p-6 sm:p-8 text-center border border-amber-400/40 transform scale-95 transition-transform duration-300">
+            
+            <!-- Animated Check / Download Ring -->
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center shadow-[0_0_25px_rgba(16,185,129,0.3)]">
+                <svg id="modal-spinner" class="w-8 h-8 text-amber-400 animate-spin" viewBox="0 0 24 24" fill="none">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                    <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                </svg>
+                <svg id="modal-check" class="w-8 h-8 text-emerald-400 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+
+            <h3 id="modal-title" class="font-display font-extrabold text-xl sm:text-2xl text-white mb-2">
+                Preparing BABAJI MTK APK...
+            </h3>
+            <p id="modal-desc" class="text-sm text-slate-300 mb-5 leading-relaxed">
+                Connecting to secure direct download server (<span class="text-amber-300 font-semibold">app-debug.apk</span>).
+            </p>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2.5 bg-slate-900/90 rounded-full overflow-hidden border border-white/10 mb-5">
+                <div id="download-progress" class="h-full w-0 bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-400 rounded-full transition-all duration-300"></div>
+            </div>
+
+            <!-- Fallback Direct Download Link -->
+            <p class="text-xs text-slate-400 mb-5">
+                Download didn't start automatically?
+                <a href="https://babajimatka.xyz/storage/app-debug.apk" download="app-debug.apk" class="text-amber-300 hover:text-emerald-300 font-semibold underline underline-offset-2 transition">
+                    Tap here to download directly
+                </a>
+            </p>
+
+            <button id="close-modal-btn" type="button" class="w-full py-3 px-5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-sm font-bold text-white transition cursor-pointer">
+                Close Window
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 1. Interactive 3D Mouse/Touch Tilt Perspective on Main Card
+         */
+        const card = document.getElementById('tilt-card');
+
+        function applyTilt(clientX, clientY) {
+            const rect = card.getBoundingClientRect();
+            const cardCenterX = rect.left + rect.width / 2;
+            const cardCenterY = rect.top + rect.height / 2;
+
+            // Calculate normalized offset (-1 to 1)
+            const normX = (clientX - cardCenterX) / (rect.width / 2);
+            const normY = (clientY - cardCenterY) / (rect.height / 2);
+
+            // Clamp values for subtle, premium 3D tilt
+            const maxTilt = 6.5;
+            const rotateY = Math.max(-maxTilt, Math.min(maxTilt, normX * maxTilt));
+            const rotateX = Math.max(-maxTilt, Math.min(maxTilt, -normY * maxTilt));
+
+            card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        }
+
+        function resetTilt() {
+            card.style.transform = `rotateX(0deg) rotateY(0deg)`;
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 640) return; // Keep mobile crisp and steady
+            applyTilt(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('mouseleave', resetTilt);
+
+        /**
+         * 2. Interactive Download APK Modal & Direct APK Trigger
+         */
+        const downloadBtn = document.getElementById('download-btn');
+        const modal = document.getElementById('download-modal');
+        const modalBox = document.getElementById('modal-box');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const progressBar = document.getElementById('download-progress');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalSpinner = document.getElementById('modal-spinner');
+        const modalCheck = document.getElementById('modal-check');
+        const APK_DOWNLOAD_URL = 'https://babajimatka.xyz/storage/app-debug.apk';
+
+        let progressTimer = null;
+
+        function triggerApkDownload() {
+            const link = document.createElement('a');
+            link.href = APK_DOWNLOAD_URL;
+            link.setAttribute('download', 'app-debug.apk');
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function openDownloadModal() {
+            clearInterval(progressTimer);
+            progressBar.style.width = '0%';
+            modalSpinner.classList.remove('hidden');
+            modalCheck.classList.add('hidden');
+            modalTitle.textContent = 'Preparing BABAJI MTK APK...';
+            modalDesc.innerHTML = 'Connecting to secure direct download server (<span class="text-amber-300 font-semibold">app-debug.apk</span>).';
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                modalBox.classList.remove('scale-95');
+                modalBox.classList.add('scale-100');
+            });
+
+            // Trigger direct APK download
+            triggerApkDownload();
+
+            let progress = 0;
+            progressTimer = setInterval(() => {
+                progress += Math.floor(Math.random() * 18) + 12;
+                if (progress >= 100) {
+                    progress = 100;
+                    progressBar.style.width = '100%';
+                    clearInterval(progressTimer);
+
+                    modalSpinner.classList.add('hidden');
+                    modalCheck.classList.remove('hidden');
+                    modalTitle.textContent = 'Download Started!';
+                    modalDesc.innerHTML = 'Check your browser notifications or <span class="text-emerald-300 font-semibold">Downloads</span> folder and tap <span class="text-amber-300 font-semibold">app-debug.apk</span> to install.';
+                } else {
+                    progressBar.style.width = `${progress}%`;
+                }
+            }, 260);
+        }
+
+        function closeDownloadModal() {
+            clearInterval(progressTimer);
+            modal.classList.add('opacity-0');
+            modalBox.classList.remove('scale-100');
+            modalBox.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 280);
+        }
+
+        downloadBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            openDownloadModal();
+        });
+        closeModalBtn.addEventListener('click', closeDownloadModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeDownloadModal();
+        });
+
+        /**
+         * 3. Three.js 3D Floating Royal Geometric Background
+         */
+        function initThreeBackground() {
+            try {
+                const canvas = document.getElementById('bg-canvas');
+                const scene = new THREE.Scene();
+
+                const camera = new THREE.PerspectiveCamera(
+                    60,
+                    window.innerWidth / window.innerHeight,
+                    0.1,
+                    1000
+                );
+                camera.position.z = 28;
+
+                const renderer = new THREE.WebGLRenderer({
+                    canvas: canvas,
+                    alpha: true,
+                    antialias: true
+                });
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+                // Lighting for 3D metallic gold & emerald shapes
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
+                scene.add(ambientLight);
+
+                const goldLight = new THREE.PointLight(0xFBBF24, 2.2, 80);
+                goldLight.position.set(15, 18, 20);
+                scene.add(goldLight);
+
+                const emeraldLight = new THREE.PointLight(0x10B981, 1.8, 80);
+                emeraldLight.position.set(-18, -15, 18);
+                scene.add(emeraldLight);
+
+                // Materials
+                const goldWireMat = new THREE.MeshStandardMaterial({
+                    color: 0xF59E0B,
+                    metalness: 0.85,
+                    roughness: 0.2,
+                    wireframe: true,
+                    transparent: true,
+                    opacity: 0.28
+                });
+
+                const goldSolidMat = new THREE.MeshStandardMaterial({
+                    color: 0xFBBF24,
+                    metalness: 0.9,
+                    roughness: 0.18,
+                    transparent: true,
+                    opacity: 0.35
+                });
+
+                const emeraldMat = new THREE.MeshStandardMaterial({
+                    color: 0x10B981,
+                    metalness: 0.7,
+                    roughness: 0.25,
+                    wireframe: true,
+                    transparent: true,
+                    opacity: 0.24
+                });
+
+                // Create floating 3D objects
+                const shapes = [];
+                const geometries = [
+                    new THREE.OctahedronGeometry(2.1, 0),
+                    new THREE.IcosahedronGeometry(1.8, 0),
+                    new THREE.TorusGeometry(2.0, 0.38, 12, 32),
+                    new THREE.TetrahedronGeometry(1.7, 0)
+                ];
+
+                const materials = [goldWireMat, goldSolidMat, emeraldMat];
+
+                for (let i = 0; i < 18; i++) {
+                    const geom = geometries[i % geometries.length];
+                    const mat = materials[i % materials.length];
+                    const mesh = new THREE.Mesh(geom, mat);
+
+                    // Spread objects around the perimeter so center stays clean
+                    const angle = (i / 18) * Math.PI * 2;
+                    const radius = 12 + Math.random() * 14;
+                    mesh.position.x = Math.cos(angle) * radius * (window.innerWidth / window.innerHeight > 1 ? 1.25 : 0.75);
+                    mesh.position.y = Math.sin(angle) * radius;
+                    mesh.position.z = (Math.random() - 0.5) * 18 - 4;
+
+                    mesh.rotation.set(
+                        Math.random() * Math.PI,
+                        Math.random() * Math.PI,
+                        Math.random() * Math.PI
+                    );
+
+                    const scale = 0.55 + Math.random() * 0.75;
+                    mesh.scale.set(scale, scale, scale);
+
+                    scene.add(mesh);
+                    shapes.push({
+                        mesh,
+                        rotSpeedX: (Math.random() - 0.5) * 0.008,
+                        rotSpeedY: (Math.random() - 0.5) * 0.01,
+                        floatOffset: Math.random() * Math.PI * 2,
+                        baseY: mesh.position.y
+                    });
+                }
+
+                // Subtle Star/Gold Dust Particles
+                const particleCount = 140;
+                const particleGeo = new THREE.BufferGeometry();
+                const positions = new Float32Array(particleCount * 3);
+                for (let i = 0; i < particleCount * 3; i += 3) {
+                    positions[i] = (Math.random() - 0.5) * 65;
+                    positions[i + 1] = (Math.random() - 0.5) * 45;
+                    positions[i + 2] = (Math.random() - 0.5) * 30 - 5;
+                }
+                particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+                const particleMat = new THREE.PointsMaterial({
+                    color: 0xFDE68A,
+                    size: 0.16,
+                    transparent: true,
+                    opacity: 0.55
+                });
+                const particles = new THREE.Points(particleGeo, particleMat);
+                scene.add(particles);
+
+                // Mouse parallax for camera
+                let targetCamX = 0;
+                let targetCamY = 0;
+                document.addEventListener('mousemove', (e) => {
+                    targetCamX = ((e.clientX / window.innerWidth) - 0.5) * 2.5;
+                    targetCamY = -((e.clientY / window.innerHeight) - 0.5) * 2.5;
+                });
+
+                // Resize handler
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+
+                // Animation loop
+                const clock = new THREE.Clock();
+                function animate() {
+                    requestAnimationFrame(animate);
+                    const elapsed = clock.getElapsedTime();
+
+                    shapes.forEach((item) => {
+                        item.mesh.rotation.x += item.rotSpeedX;
+                        item.mesh.rotation.y += item.rotSpeedY;
+                        item.mesh.position.y = item.baseY + Math.sin(elapsed * 1.1 + item.floatOffset) * 0.65;
+                    });
+
+                    particles.rotation.y = elapsed * 0.025;
+
+                    camera.position.x += (targetCamX - camera.position.x) * 0.04;
+                    camera.position.y += (targetCamY - camera.position.y) * 0.04;
+                    camera.lookAt(scene.position);
+
+                    renderer.render(scene, camera);
+                }
+
+                animate();
+            } catch (err) {
+                console.warn('3D background fallback active:', err);
+            }
+        }
+
+        window.onload = function () {
+            initThreeBackground();
+        };
+    </script>
+</body>
+</html>
